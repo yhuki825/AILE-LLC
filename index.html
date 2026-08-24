@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AILE合同会社 ｜ 選択に、翼を。</title>
+<meta name="description" content="AILE合同会社は、インフルエンサーのキャスティング・マネジメント、美容医療と金融のコンシェルジュ、美容医療メディア運営を手がける東京・南青山の会社です。">
+<meta name="theme-color" content="#FAF7F2">
+
+<!-- OGP（画像URLは公開前に自社ドメインの画像へ差し替えてください） -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="AILE合同会社 ｜ 選択に、翼を。">
+<meta property="og:description" content="人と、その先の可能性をつなぐ。東京・南青山のAILE合同会社。">
+<meta property="og:locale" content="ja_JP">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&family=Italiana&family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Zen+Old+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- favicon（インラインSVG：羽根） -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316181D'/%3E%3Cpath d='M16 26C10 19 10 11 16 5c6 6 6 14 0 21z' fill='%23DE9A94'/%3E%3C/svg%3E">
+
+<style>
+/* ============================================================
+   AILE — Design tokens
+   concept : AILE ＝ フランス語で「翼」。三事業＝三枚の羽根。
+   color   : 白練 / 生成 / 墨 / 鈍色 / 鴇色（トキの風切羽の色）
+   ============================================================ */
+:root{
+  --paper:#FAF7F2;
+  --paper-2:#F1EBE3;
+  --ink:#16181D;
+  --ink-soft:#6E7178;
+  --toki:#DE9A94;          /* 鴇色 — accent */
+  --toki-deep:#B9736E;
+  --air:#C7D5D8;           /* 白群 — 上昇気流 */
+  --line:rgba(22,24,29,.14);
+  --line-soft:rgba(22,24,29,.07);
+
+  --jp-display:"Zen Old Mincho", serif;
+  --jp-body:"Zen Kaku Gothic New", sans-serif;
+  --latin:"Italiana", serif;
+  --mono:"IBM Plex Mono", monospace;
+
+  --gut:clamp(20px,5vw,80px);
+  --sec:clamp(90px,13vw,180px);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--jp-body);
+  font-weight:300;
+  line-height:2.05;
+  letter-spacing:.06em;
+  font-feature-settings:"palt" 1;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--toki-deep);outline-offset:3px}
+
+/* ---------- 共通パーツ ---------- */
+.wrap{width:min(1220px,100% - var(--gut)*2);margin-inline:auto}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11px;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--ink-soft);display:flex;align-items:center;gap:.9em;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--toki);flex:none}
+.sec-title{
+  font-family:var(--jp-display);font-weight:500;
+  font-size:clamp(26px,4.2vw,44px);line-height:1.55;letter-spacing:.1em;
+  margin:22px 0 0;
+}
+.sec-title .en{
+  display:block;font-family:var(--latin);font-size:clamp(46px,8vw,92px);
+  letter-spacing:.06em;line-height:1;margin-bottom:.22em;color:var(--ink);
+}
+.lead{color:var(--ink-soft);font-size:15px;line-height:2.25;max-width:34em}
+
+/* ---------- スクロール演出 ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1.05s cubic-bezier(.2,.7,.2,1),transform 1.05s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv[data-d="1"]{transition-delay:.1s}
+.rv[data-d="2"]{transition-delay:.2s}
+.rv[data-d="3"]{transition-delay:.3s}
+
+/* ============ HEADER ============ */
+.hd{
+  position:fixed;inset:0 0 auto;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px var(--gut);
+  transition:background .5s,padding .5s,box-shadow .5s;
+}
+.hd.solid{background:rgba(250,247,242,.9);backdrop-filter:blur(12px);padding:14px var(--gut);box-shadow:0 1px 0 var(--line-soft)}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand .mark{font-family:var(--latin);font-size:27px;letter-spacing:.22em;line-height:1}
+.brand .sub{font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:var(--ink-soft)}
+.nav{display:flex;align-items:center;gap:clamp(18px,2.3vw,34px)}
+.nav a{font-family:var(--mono);font-size:11px;letter-spacing:.2em;position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--toki);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.burger{display:none;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer}
+.burger span{display:block;width:22px;height:1px;background:var(--ink);margin:5px auto;transition:transform .4s,opacity .3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+@media(max-width:860px){
+  .burger{display:block}
+  .nav{
+    position:fixed;inset:0;background:var(--paper);
+    flex-direction:column;justify-content:center;gap:30px;
+    clip-path:circle(0 at calc(100% - 42px) 42px);
+    transition:clip-path .7s cubic-bezier(.7,0,.2,1);
+  }
+  .nav.open{clip-path:circle(150% at calc(100% - 42px) 42px)}
+  .nav a{font-size:13px;letter-spacing:.28em}
+}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding-bottom:clamp(48px,8vw,96px);overflow:hidden}
+#updraft{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::after{ /* 地平の光 */
+  content:"";position:absolute;left:-10%;bottom:-30%;width:120%;height:70%;
+  background:radial-gradient(ellipse at 50% 100%,rgba(222,154,148,.20),transparent 62%);
+  z-index:0;pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;width:min(1220px,100% - var(--gut)*2);margin-inline:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.hero-copy{writing-mode:vertical-rl;font-feature-settings:"pkna" 1}
+.hero-copy h1{
+  font-family:var(--jp-display);font-weight:500;
+  font-size:clamp(34px,6.1vw,72px);line-height:1.42;letter-spacing:.16em;
+  margin:0;height:min(58svh,540px);
+}
+.hero-copy h1 .accent{color:var(--toki-deep)}
+.hero-copy .jp-sub{
+  margin:0 34px 0 0;color:var(--ink-soft);font-size:13.5px;letter-spacing:.16em;line-height:2.4;
+}
+.hero-side{writing-mode:horizontal-tb;text-align:right;padding-bottom:6px}
+.hero-side .fr{font-family:var(--latin);font-size:clamp(15px,1.5vw,20px);letter-spacing:.2em;line-height:1.9}
+.hero-side .fr em{font-style:normal;color:var(--toki-deep)}
+.hero-side .loc{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--ink-soft);margin-top:16px}
+.scroll-cue{position:absolute;left:var(--gut);bottom:0;z-index:2;font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;color:var(--ink-soft);display:flex;align-items:center;gap:12px;writing-mode:vertical-rl;padding-bottom:70px}
+.scroll-cue::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:58px;background:linear-gradient(var(--line),var(--toki));animation:cue 2.6s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(.2);transform-origin:bottom}}
+
+.hero-title-mask{overflow:hidden}
+.hero-load{opacity:0;transform:translateY(24px);animation:heroIn 1.5s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-load[data-d="1"]{animation-delay:.25s}
+.hero-load[data-d="2"]{animation-delay:.5s}
+.hero-load[data-d="3"]{animation-delay:.75s}
+@keyframes heroIn{to{opacity:1;transform:none}}
+
+@media(max-width:860px){
+  .hero{align-items:center;padding-top:120px}
+  .hero-inner{flex-direction:column;align-items:flex-start;gap:34px}
+  .hero-copy{writing-mode:horizontal-tb}
+  .hero-copy h1{height:auto;font-size:clamp(31px,8.6vw,50px);line-height:1.65}
+  .hero-copy .jp-sub{margin:22px 0 0}
+  .hero-side{text-align:left}
+  .scroll-cue{display:none}
+}
+
+/* ============ CONCEPT ============ */
+.concept{padding:var(--sec) 0;position:relative}
+.concept-grid{display:grid;grid-template-columns:1fr .92fr;gap:clamp(36px,6vw,90px);align-items:center}
+.concept-body p{font-size:15px;line-height:2.35;color:var(--ink-soft);margin:0 0 1.5em;max-width:30em}
+.concept-body strong{color:var(--ink);font-weight:400}
+.pigment{display:flex;align-items:center;gap:14px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line-soft)}
+.pigment .chip{width:42px;height:42px;border-radius:50%;background:var(--toki);flex:none}
+.pigment .txt{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--ink-soft);line-height:1.9}
+.pigment .txt b{display:block;font-family:var(--jp-display);font-size:14px;letter-spacing:.14em;color:var(--ink);font-weight:500}
+.concept-fig{position:relative}
+.concept-fig img{width:100%;height:clamp(340px,52vw,600px);object-fit:cover;filter:grayscale(.24) contrast(1.02)}
+.concept-fig figcaption{
+  position:absolute;left:-14px;bottom:-16px;background:var(--paper);
+  padding:14px 18px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-soft);
+  border-left:1px solid var(--toki);
+}
+@media(max-width:860px){.concept-grid{grid-template-columns:1fr}}
+
+/* ============ BUSINESS / 三枚の羽根 ============ */
+.business{padding:var(--sec) 0;background:var(--paper-2);position:relative}
+.biz-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:clamp(50px,7vw,88px)}
+.biz-layout{display:grid;grid-template-columns:.78fr 1fr;gap:clamp(34px,6vw,88px);align-items:start}
+
+.wing-stage{position:sticky;top:120px}
+.wing-stage svg{width:100%;height:auto;overflow:visible}
+.feather path.blade{fill:rgba(22,24,29,.03);stroke:var(--ink);stroke-width:.9;transition:fill .7s,stroke .7s}
+.feather path.rachis{stroke:var(--ink);stroke-width:.7;fill:none;transition:stroke .7s}
+.feather .barb{stroke:var(--ink);stroke-width:.5;opacity:.28;transition:stroke .7s,opacity .7s}
+.feather{cursor:pointer;transition:transform 1s cubic-bezier(.2,.7,.2,1);transform-box:fill-box;transform-origin:bottom center}
+.feather.on path.blade{fill:rgba(222,154,148,.30);stroke:var(--toki-deep)}
+.feather.on path.rachis,.feather.on .barb{stroke:var(--toki-deep);opacity:.75}
+.feather.on{transform:translateY(-14px)}
+.wing-draw path.blade,.wing-draw path.rachis{stroke-dasharray:1;stroke-dashoffset:1}
+.wing-draw.drawn path.blade,.wing-draw.drawn path.rachis{animation:draw 2.2s cubic-bezier(.3,.7,.2,1) forwards}
+.wing-draw.drawn .feather:nth-child(2) path{animation-delay:.25s}
+.wing-draw.drawn .feather:nth-child(3) path{animation-delay:.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.wing-cap{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--ink-soft);text-align:center;margin-top:22px}
+
+.biz-item{padding:34px 0 40px;border-top:1px solid var(--line);cursor:default}
+.biz-item:first-child{border-top:0;padding-top:0}
+.biz-num{font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;color:var(--toki-deep)}
+.biz-item h3{font-family:var(--jp-display);font-weight:500;font-size:clamp(20px,2.6vw,27px);letter-spacing:.1em;line-height:1.7;margin:12px 0 6px}
+.biz-item .en-l{font-family:var(--latin);font-size:15px;letter-spacing:.2em;color:var(--ink-soft)}
+.biz-item p{font-size:14.5px;line-height:2.25;color:var(--ink-soft);margin:18px 0 0;max-width:36em}
+.biz-fig{margin:26px 0 0;overflow:hidden}
+.biz-fig img{width:100%;height:clamp(200px,26vw,300px);object-fit:cover;filter:grayscale(.2);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .8s}
+.biz-item:hover .biz-fig img,.biz-item.on .biz-fig img{transform:scale(1.045);filter:grayscale(0)}
+@media(max-width:860px){
+  .biz-layout{grid-template-columns:1fr}
+  .wing-stage{position:relative;top:0;max-width:280px;margin:0 auto 20px}
+}
+
+/* ============ NUMBERS ============ */
+.numbers{padding:var(--sec) 0}
+.num-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border-block:1px solid var(--line-soft);margin-top:clamp(40px,6vw,70px)}
+.num-cell{background:var(--paper);padding:clamp(30px,4vw,52px) clamp(18px,2.4vw,34px)}
+.num-cell .val{font-family:var(--latin);font-size:clamp(46px,7vw,84px);line-height:1;letter-spacing:.02em}
+.num-cell .val i{font-style:normal;font-family:var(--jp-display);font-size:.34em;margin-left:.3em;letter-spacing:.1em;color:var(--toki-deep)}
+.num-cell .val small{font-family:var(--jp-body);font-size:.24em;letter-spacing:.14em;color:var(--ink-soft);display:block;margin-bottom:.7em}
+.num-cell .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--ink-soft);margin-top:20px}
+.num-cell .desc{font-size:13.5px;line-height:2.1;color:var(--ink-soft);margin-top:10px}
+@media(max-width:760px){.num-grid{grid-template-columns:1fr}}
+
+/* ============ MESSAGE ============ */
+.message{padding:var(--sec) 0;background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.message::before{
+  content:"";position:absolute;right:-14%;top:-18%;width:60%;height:130%;
+  background:radial-gradient(ellipse at 50% 50%,rgba(222,154,148,.16),transparent 66%);
+}
+.msg-inner{position:relative;display:flex;gap:clamp(34px,6vw,96px);align-items:flex-start;justify-content:space-between}
+.msg-body{writing-mode:vertical-rl;height:min(70svh,620px);font-family:var(--jp-display);font-size:clamp(15px,1.55vw,18px);line-height:2.5;letter-spacing:.15em;color:rgba(250,247,242,.86)}
+.msg-body .big{font-size:clamp(22px,3vw,32px);line-height:1.85;letter-spacing:.16em;color:var(--paper)}
+.msg-body .big b{color:var(--toki);font-weight:500}
+.msg-meta{writing-mode:horizontal-tb;flex:none;max-width:280px}
+.msg-meta .eyebrow{color:rgba(250,247,242,.6)}
+.msg-meta .role{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:rgba(250,247,242,.55);margin-top:38px}
+.msg-meta .name{font-family:var(--jp-display);font-size:clamp(24px,3vw,32px);letter-spacing:.16em;margin-top:12px}
+.msg-meta .name-en{font-family:var(--latin);font-size:14px;letter-spacing:.2em;color:rgba(250,247,242,.5);margin-top:10px}
+.msg-meta .sign{width:74px;height:1px;background:var(--toki);margin-top:28px}
+@media(max-width:860px){
+  .msg-inner{flex-direction:column-reverse;gap:40px}
+  .msg-body{writing-mode:horizontal-tb;height:auto}
+  .msg-meta{max-width:none}
+}
+
+/* ============ COMPANY ============ */
+.company{padding:var(--sec) 0}
+.co-grid{display:grid;grid-template-columns:.72fr 1fr;gap:clamp(34px,6vw,80px);align-items:start}
+.co-table{width:100%;border-collapse:collapse;margin-top:6px}
+.co-table th,.co-table td{text-align:left;vertical-align:top;padding:22px 0;border-bottom:1px solid var(--line-soft);font-weight:300;font-size:14.5px;line-height:2.05}
+.co-table th{width:9.5em;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--ink-soft);padding-top:27px}
+.co-table td .note{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--toki-deep);border:1px solid var(--toki);padding:1px 7px;margin-left:8px;vertical-align:2px}
+.co-table td ul li{position:relative;padding-left:1.1em}
+.co-table td ul li::before{content:"";position:absolute;left:0;top:.95em;width:5px;height:1px;background:var(--toki)}
+.map-fig img{width:100%;height:clamp(240px,32vw,380px);object-fit:cover;filter:grayscale(.5) contrast(1.05)}
+.map-fig figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-soft);margin-top:14px}
+@media(max-width:860px){
+  .co-grid{grid-template-columns:1fr}
+  .co-table th{width:auto;display:block;border:0;padding:20px 0 0}
+  .co-table td{display:block;padding:4px 0 20px}
+}
+
+/* ============ FOOTER ============ */
+.ft{border-top:1px solid var(--line-soft);padding:clamp(50px,7vw,80px) 0 34px}
+.ft-top{display:flex;justify-content:space-between;align-items:flex-end;gap:36px;flex-wrap:wrap}
+.ft-brand .mark{font-family:var(--latin);font-size:clamp(46px,8vw,90px);letter-spacing:.14em;line-height:1}
+.ft-brand .tag{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--ink-soft);margin-top:14px}
+.ft-links{display:flex;gap:26px;flex-wrap:wrap}
+.ft-links a{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--ink-soft);transition:color .4s}
+.ft-links a:hover{color:var(--toki-deep)}
+.ft-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(40px,6vw,70px);padding-top:22px;border-top:1px solid var(--line-soft);font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--ink-soft)}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+  .hero-load{opacity:1;transform:none}
+  .wing-draw path.blade,.wing-draw path.rachis{stroke-dashoffset:0}
+}
+</style>
+</head>
+
+<body>
+
+<header class="hd" id="hd">
+  <a class="brand" href="#top" aria-label="AILE合同会社 トップへ">
+    <span class="mark">AILE</span>
+    <span class="sub">GODO KAISHA</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="メインナビゲーション">
+    <a href="#concept">CONCEPT</a>
+    <a href="#business">BUSINESS</a>
+    <a href="#numbers">NUMBERS</a>
+    <a href="#message">MESSAGE</a>
+    <a href="#company">COMPANY</a>
+  </nav>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="メニューを開く">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+    <canvas id="updraft" aria-hidden="true"></canvas>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-title-mask">
+          <h1 class="hero-load" data-d="1">選択に<span class="accent">翼</span>を</h1>
+        </div>
+        <p class="jp-sub hero-load" data-d="2">
+          人と、その先にある可能性をつなぐ。<br>
+          東京・南青山から、届ける仕事をしています。
+        </p>
+      </div>
+
+      <div class="hero-side hero-load" data-d="3">
+        <p class="fr">aile<br><em>— 翼</em></p>
+        <p class="loc">MINAMI-AOYAMA, TOKYO<br>35.6690°N / 139.7180°E</p>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">SCROLL</div>
+  </section>
+
+  <!-- ==================== CONCEPT ==================== -->
+  <section class="concept" id="concept">
+    <div class="wrap concept-grid">
+      <div class="concept-body">
+        <p class="eyebrow rv">Concept</p>
+        <h2 class="sec-title rv" data-d="1"><span class="en">Wing</span>翼は、飛ぶためだけのものではない。</h2>
+        <div class="rv" data-d="2" style="margin-top:34px">
+          <p>AILEは、フランス語で「翼」を意味します。私たちが手がけるのは、誰かの魅力を遠くまで運ぶ仕事であり、誰かが迷っているときに背中を支える仕事です。<strong>飛ばすことも、支えることも、翼のはたらき。</strong></p>
+          <p>インフルエンサーのキャスティングも、美容医療や金融のご案内も、メディアづくりも。起点はいつも「その人にとって、いちばん納得できる選択はどれか」という問いです。</p>
+          <p>選択肢が多い時代に必要なのは、増やすことではなく、選べるようにすること。AILEは、情報と人のあいだに立ち、選択に翼をつけていきます。</p>
+        </div>
+
+        <!-- 
+        <div class="pigment rv" data-d="3">
+          <span class="chip" aria-hidden="true"></span>
+          <span class="txt">
+            <b>鴇色 — toki-iro</b>
+            トキが翼をひろげたときにだけ見える羽の色。<br>AILEのブランドカラーに定めています。
+          </span>
+        </div>
+        -->
+      </div>
+
+      <figure class="concept-fig rv" data-d="1">
+        <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1200&q=80"
+             alt="やわらかな光のなかで空を見上げる女性"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='https://picsum.photos/seed/aile-concept/1200/1500';">
+        <figcaption>AILE — la première plume</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================== BUSINESS ==================== -->
+  <section class="business" id="business">
+    <div class="wrap">
+      <div class="biz-head">
+        <div>
+          <p class="eyebrow rv">Business</p>
+          <h2 class="sec-title rv" data-d="1"><span class="en">Three Feathers</span>三枚の羽根で、風をつかむ。</h2>
+        </div>
+        <p class="lead rv" data-d="2">キャスティング、コンシェルジュ、メディア。三つの事業はそれぞれ独立しながら、「魅力を届ける」「選択を支える」という同じ方向へ重なっています。</p>
+      </div>
+
+      <div class="biz-layout">
+        <!-- 署名的エレメント：三枚の羽根 -->
+        <div class="wing-stage">
+          <svg id="wing" class="wing-draw" viewBox="0 0 400 470" role="img" aria-label="三つの事業をあらわす三枚の羽根">
+
+            <g class="feather" data-i="0" transform="translate(200 430) rotate(-27) scale(.86)" tabindex="0" role="button" aria-label="事業01 キャスティング＆マネジメント">
+              <path class="blade" pathLength="1" d="M0 0 C-33 -72 -40 -166 -7 -252 C-3 -262 3 -262 7 -252 C40 -166 33 -72 0 0 Z"/>
+              <path class="rachis" pathLength="1" d="M0 -4 L0 -252"/>
+              <g class="barb" fill="none">
+                <path d="M0 -60 L-17 -86"/><path d="M0 -60 L17 -86"/>
+                <path d="M0 -110 L-21 -140"/><path d="M0 -110 L21 -140"/>
+                <path d="M0 -160 L-19 -190"/><path d="M0 -160 L19 -190"/>
+                <path d="M0 -205 L-13 -230"/><path d="M0 -205 L13 -230"/>
+              </g>
+            </g>
+
+            <g class="feather" data-i="1" transform="translate(200 434) scale(1)" tabindex="0" role="button" aria-label="事業02 コンシェルジュ">
+              <path class="blade" pathLength="1" d="M0 0 C-33 -72 -40 -166 -7 -252 C-3 -262 3 -262 7 -252 C40 -166 33 -72 0 0 Z"/>
+              <path class="rachis" pathLength="1" d="M0 -4 L0 -252"/>
+              <g class="barb" fill="none">
+                <path d="M0 -60 L-17 -86"/><path d="M0 -60 L17 -86"/>
+                <path d="M0 -110 L-21 -140"/><path d="M0 -110 L21 -140"/>
+                <path d="M0 -160 L-19 -190"/><path d="M0 -160 L19 -190"/>
+                <path d="M0 -205 L-13 -230"/><path d="M0 -205 L13 -230"/>
+              </g>
+            </g>
+
+            <g class="feather" data-i="2" transform="translate(200 430) rotate(27) scale(.86)" tabindex="0" role="button" aria-label="事業03 美容医療メディア">
+              <path class="blade" pathLength="1" d="M0 0 C-33 -72 -40 -166 -7 -252 C-3 -262 3 -262 7 -252 C40 -166 33 -72 0 0 Z"/>
+              <path class="rachis" pathLength="1" d="M0 -4 L0 -252"/>
+              <g class="barb" fill="none">
+                <path d="M0 -60 L-17 -86"/><path d="M0 -60 L17 -86"/>
+                <path d="M0 -110 L-21 -140"/><path d="M0 -110 L21 -140"/>
+                <path d="M0 -160 L-19 -190"/><path d="M0 -160 L19 -190"/>
+                <path d="M0 -205 L-13 -230"/><path d="M0 -205 L13 -230"/>
+              </g>
+            </g>
+          </svg>
+          <p class="wing-cap" id="wingCap">01 &nbsp;CASTING &amp; MANAGEMENT</p>
+        </div>
+
+        <div class="biz-list">
+          <article class="biz-item rv" data-i="0">
+            <p class="biz-num">01</p>
+            <h3>インフルエンサーの<br>キャスティング／マネジメント</h3>
+            <p class="en-l">Casting &amp; Management</p>
+            <div class="biz-fig">
+              <img src="https://images.unsplash.com/photo-1516251193007-45ef944ab0c6?auto=format&fit=crop&w=1400&q=80"
+                   alt="スマートフォンで撮影するクリエイター"
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='https://picsum.photos/seed/aile-casting/1400/900';">
+            </div>
+            <p>約3,000人のインフルエンサーをマネジメントし、企業や商品の魅力に合った人材をキャスティングします。SNSを通じた新しい企画やプロモーションを一緒につくり、多くの人へ魅力を届けます。</p>
+          </article>
+
+          <article class="biz-item rv" data-i="1">
+            <p class="biz-num">02</p>
+            <h3>美容医療・金融の<br>コンシェルジュ事業</h3>
+            <p class="en-l">Concierge</p>
+            <div class="biz-fig">
+              <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1400&q=80"
+                   alt="対面で相談を受けるカウンセリングの様子"
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='https://picsum.photos/seed/aile-concierge/1400/900';">
+            </div>
+            <p>数多くの美容クリニックや、保険・資産形成などの金融サービスの中から、一人ひとりの希望や将来設計に合った選択肢をご案内します。美容とお金に関する身近な相談に寄り添い、納得できる選択をサポートします。</p>
+          </article>
+
+          <article class="biz-item rv" data-i="2">
+            <p class="biz-num">03</p>
+            <h3>美容医療<br>メディア運営事業</h3>
+            <p class="en-l">Media</p>
+            <div class="biz-fig">
+              <img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?auto=format&fit=crop&w=1400&q=80"
+                   alt="ノートパソコンでコンテンツを制作する様子"
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='https://picsum.photos/seed/aile-media/1400/900';">
+            </div>
+            <p>美容医療に関する施術やクリニックの情報を、分かりやすく発信するWEBメディアを運営しています。美容に関心を持つ方が、自分に合った選択肢を楽しく見つけられるコンテンツを企画・制作します。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NUMBERS ==================== -->
+  <section class="numbers" id="numbers">
+    <div class="wrap">
+      <p class="eyebrow rv">Numbers</p>
+      <h2 class="sec-title rv" data-d="1"><span class="en">Scale</span>数字で見るAILE。</h2>
+
+      <div class="num-grid">
+        <div class="num-cell rv">
+          <p class="val"><small>約</small><span class="count" data-to="3000">0</span><i>人</i></p>
+          <p class="lbl">INFLUENCERS</p>
+          <p class="desc">マネジメントするインフルエンサー。ジャンルもフォロワー規模もさまざまな人が在籍しています。</p>
+        </div>
+        <div class="num-cell rv" data-d="1">
+          <p class="val"><span class="count" data-to="3">0</span><i>領域</i></p>
+          <p class="lbl">FIELDS</p>
+          <p class="desc">キャスティング、コンシェルジュ、メディア。三つの事業が互いの知見を行き来します。</p>
+        </div>
+        <!-- ▼ data-to は総リーチ数（万単位・整数）。実数値に差し替えてください（現状は仮置き） -->
+        <div class="num-cell rv" data-d="2">
+          <p class="val"><small>約</small><span class="count" data-to="1000">0</span><i>万</i></p>
+          <p class="lbl">TOTAL REACH</p>
+          <p class="desc">所属インフルエンサーのSNS総フォロワー数。ジャンルの異なる声が重なることで、一つの企画が広く遠くまで届きます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MESSAGE ==================== -->
+  <section class="message" id="message">
+    <div class="wrap msg-inner">
+      <div class="msg-body">
+        <p class="big">たくさんの選択肢の前で、<br><b>立ち止まる人</b>の隣にいたい。</p>
+        <p>
+          きれいになりたい。将来のお金を考えたい。自分の言葉をもっと届けたい。<br>
+          どれも前へ進もうとする気持ちなのに、情報が多いほど、その一歩は重くなっていきます。
+        </p>
+        <p>
+          AILEの仕事は、選択肢を並べて終わりにしないことです。その人が何を大切にしているのかを聞き、いまの気持ちと、これからの暮らしの両方に合うものを一緒に探す。インフルエンサーのキャスティングも同じで、数字だけで選ばず、その人らしさが生きる場所へお連れします。
+        </p>
+        <p>
+          関わってくれた人が、あとから振り返って「あの選択でよかった」と思えること。それがAILEにとっていちばんの成果です。これからも南青山から、誰かの一歩に風を送りつづけます。
+        </p>
+      </div>
+
+      <div class="msg-meta">
+        <p class="eyebrow">Message</p>
+        <p class="role">REPRESENTATIVE</p>
+        <p class="name">藤巻 亜理沙</p>
+        <p class="name-en">Arisa Fujimaki</p>
+        <span class="sign" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COMPANY ==================== -->
+  <section class="company" id="company">
+    <div class="wrap co-grid">
+      <div>
+        <p class="eyebrow rv">Company</p>
+        <h2 class="sec-title rv" data-d="1"><span class="en">Profile</span>会社概要</h2>
+        <figure class="map-fig rv" data-d="2" style="margin:clamp(34px,5vw,54px) 0 0">
+          <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80"
+               alt="東京・南青山周辺の街並み"
+               loading="lazy"
+               onerror="this.onerror=null;this.src='https://picsum.photos/seed/aile-aoyama/1200/800';">
+          <figcaption>OFFICE — MINAMI-AOYAMA, MINATO-KU, TOKYO</figcaption>
+        </figure>
+      </div>
+
+      <div class="rv" data-d="1">
+        <table class="co-table">
+          <tbody>
+            <tr><th>商号</th><td>AILE合同会社</td></tr>
+            <tr><th>代表者</th><td>代表社員　藤巻 亜理沙</td></tr>
+            <tr><th>所在地</th><td>〒107-0062<br>東京都港区南青山1-21-7</td></tr>
+            <tr><th>設立</th><td>2023年2月</td></tr>
+            <!--
+            <tr><th>資本金</th><td>◯◯◯万円<span class="note">要確認</span></td></tr>
+            -->
+            <tr>
+              <th>事業内容</th>
+              <td>
+                <ul>
+                  <li>インフルエンサーのキャスティング／マネジメント</li>
+                  <li>美容医療・金融関連のコンシェルジュ事業</li>
+                  <li>美容医療メディア運営事業</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <p class="mark">AILE</p>
+        <p class="tag">AILE LLC — 選択に、翼を。</p>
+      </div>
+      <nav class="ft-links" aria-label="フッターナビゲーション">
+        <a href="#concept">CONCEPT</a>
+        <a href="#business">BUSINESS</a>
+        <a href="#numbers">NUMBERS</a>
+        <a href="#message">MESSAGE</a>
+        <a href="#company">COMPANY</a>
+      </nav>
+    </div>
+    <div class="ft-bottom">
+      <span>〒107-0062 東京都港区南青山1-21-7</span>
+      <span>&copy; <span id="yr">2026</span> AILE GODO KAISHA.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 年号 ---------- */
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* ---------- ヘッダー ---------- */
+  var hd = document.getElementById("hd");
+  var onScroll = function(){ hd.classList.toggle("solid", window.scrollY > 40); };
+  onScroll();
+  window.addEventListener("scroll", onScroll, {passive:true});
+
+  /* ---------- ハンバーガー ---------- */
+  var burger = document.getElementById("burger"), nav = document.getElementById("nav");
+  burger.addEventListener("click", function(){
+    var open = burger.getAttribute("aria-expanded") === "true";
+    burger.setAttribute("aria-expanded", String(!open));
+    burger.setAttribute("aria-label", !open ? "メニューを閉じる" : "メニューを開く");
+    nav.classList.toggle("open", !open);
+    document.body.style.overflow = !open ? "hidden" : "";
+  });
+  nav.addEventListener("click", function(e){
+    if(e.target.tagName === "A"){
+      burger.setAttribute("aria-expanded","false");
+      nav.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+  });
+
+  /* ---------- スクロールリビール ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, {threshold:.14, rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+
+  /* ---------- 羽根のドローイング ---------- */
+  var wing = document.getElementById("wing");
+  var wingIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ wing.classList.add("drawn"); wingIo.unobserve(en.target); }
+    });
+  }, {threshold:.35});
+  wingIo.observe(wing);
+
+  /* ---------- 羽根 ⇔ 事業の連動 ---------- */
+  var feathers = Array.prototype.slice.call(wing.querySelectorAll(".feather"));
+  var items = Array.prototype.slice.call(document.querySelectorAll(".biz-item"));
+  var cap = document.getElementById("wingCap");
+  var caps = ["01 \u00A0CASTING & MANAGEMENT","02 \u00A0CONCIERGE","03 \u00A0MEDIA"];
+
+  function setActive(i){
+    feathers.forEach(function(f,n){ f.classList.toggle("on", n === i); });
+    items.forEach(function(it,n){ it.classList.toggle("on", n === i); });
+    cap.textContent = caps[i];
+  }
+  setActive(0);
+
+  feathers.forEach(function(f,i){
+    var go = function(){
+      setActive(i);
+      items[i].scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"center"});
+    };
+    f.addEventListener("click", go);
+    f.addEventListener("mouseenter", function(){ setActive(i); });
+    f.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); }
+    });
+  });
+  items.forEach(function(it,i){
+    it.addEventListener("mouseenter", function(){ setActive(i); });
+  });
+
+  var bizIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ setActive(items.indexOf(en.target)); }
+    });
+  }, {threshold:.5});
+  items.forEach(function(it){ bizIo.observe(it); });
+
+  /* ---------- 数字カウンター ---------- */
+  var counters = document.querySelectorAll(".count");
+  var cIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el = en.target, to = parseInt(el.dataset.to,10), dur = 1600, t0 = null;
+      if(reduce){ el.textContent = to.toLocaleString("ja-JP"); cIo.unobserve(el); return; }
+      function tick(t){
+        if(t0 === null) t0 = t;
+        var p = Math.min((t - t0)/dur, 1);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(to * e).toLocaleString("ja-JP");
+        if(p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      cIo.unobserve(el);
+    });
+  }, {threshold:.6});
+  counters.forEach(function(el){ cIo.observe(el); });
+
+  /* ---------- ヒーロー：上昇気流（羽根が舞う） ---------- */
+  var cv = document.getElementById("updraft");
+  var ctx = cv.getContext("2d");
+  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), plumes = [], raf = null;
+
+  function rand(a,b){ return a + Math.random()*(b-a); }
+
+  function build(){
+    var n = Math.round(Math.min(46, Math.max(16, W/34)));
+    plumes = [];
+    for(var i=0;i<n;i++){
+      plumes.push({
+        x: rand(0,W), y: rand(0,H*1.4),
+        r: rand(3.4,11),
+        v: rand(.13,.42),
+        sway: rand(.4,1.3),
+        ph: rand(0,Math.PI*2),
+        rot: rand(0,Math.PI*2),
+        spin: rand(-.004,.004),
+        a: rand(.10,.36),
+        toki: Math.random() < .34
+      });
+    }
+  }
+
+  function resize(){
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W*dpr; cv.height = H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    build();
+    if(reduce) draw(0);
+  }
+
+  function plume(p){
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.beginPath();
+    ctx.moveTo(0, p.r*1.9);
+    ctx.quadraticCurveTo(-p.r, p.r*.2, 0, -p.r*1.9);
+    ctx.quadraticCurveTo(p.r, p.r*.2, 0, p.r*1.9);
+    ctx.fillStyle = p.toki ? "rgba(222,154,148," + p.a + ")" : "rgba(122,138,142," + (p.a*.75) + ")";
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<plumes.length;i++){
+      var p = plumes[i];
+      if(!reduce){
+        p.y -= p.v;
+        p.x += Math.sin((t/2600) + p.ph) * p.sway * .32;
+        p.rot += p.spin;
+        if(p.y < -30){ p.y = H + rand(10,120); p.x = rand(0,W); }
+      }
+      plume(p);
+    }
+    if(!reduce) raf = requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener("resize", function(){
+    clearTimeout(window.__rz);
+    window.__rz = setTimeout(resize, 200);
+  });
+  if(!reduce) raf = requestAnimationFrame(draw);
+
+  document.addEventListener("visibilitychange", function(){
+    if(reduce) return;
+    if(document.hidden){ cancelAnimationFrame(raf); }
+    else { raf = requestAnimationFrame(draw); }
+  });
+})();
+</script>
+</body>
+</html>
