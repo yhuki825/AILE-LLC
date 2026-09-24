@@ -3,22 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AILE合同会社 ｜ 選択に、翼を。</title>
-<meta name="description" content="AILE合同会社は、インフルエンサーのキャスティング・マネジメント、美容医療と金融のコンシェルジュ、美容医療メディア運営を手がける東京・南青山の会社です。">
+<title>AILE合同会社 ｜ 人生に、まだ見ぬ選択肢を。</title>
+<meta name="description" content="AILE合同会社は、インフルエンサーのキャスティング・マネジメント、美容医療と金融のコンシェルジュ、美容医療メディア運営を手がける会社です。">
 <meta name="theme-color" content="#FAF7F2">
 
 <!-- OGP（画像URLは公開前に自社ドメインの画像へ差し替えてください） -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="AILE合同会社 ｜ 選択に、翼を。">
-<meta property="og:description" content="人と、その先の可能性をつなぐ。東京・南青山のAILE合同会社。">
+<meta property="og:title" content="AILE合同会社 ｜ 人生に、まだ見ぬ選択肢を。">
+<meta property="og:description" content="人と、その先の可能性をつなぐ。AILE合同会社。">
 <meta property="og:locale" content="ja_JP">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&family=Italiana&family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Zen+Old+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
 
-<!-- favicon（インラインSVG：羽根） -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316181D'/%3E%3Cpath d='M16 26C10 19 10 11 16 5c6 6 6 14 0 21z' fill='%23DE9A94'/%3E%3C/svg%3E">
+<!-- favicon -->
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <style>
 /* ============================================================
@@ -136,8 +138,8 @@ ul{margin:0;padding:0;list-style:none}
 .hero-copy{writing-mode:vertical-rl;font-feature-settings:"pkna" 1}
 .hero-copy h1{
   font-family:var(--jp-display);font-weight:500;
-  font-size:clamp(34px,6.1vw,72px);line-height:1.42;letter-spacing:.16em;
-  margin:0;height:min(58svh,540px);
+  font-size:clamp(34px,6.1vw,70px);line-height:1.42;letter-spacing:.16em;
+  margin:0;height:min(58svh,650px);
 }
 .hero-copy h1 .accent{color:var(--toki-deep)}
 .hero-copy .jp-sub{
@@ -171,7 +173,13 @@ ul{margin:0;padding:0;list-style:none}
 /* ============ CONCEPT ============ */
 .concept{padding:var(--sec) 0;position:relative}
 .concept-grid{display:grid;grid-template-columns:1fr .92fr;gap:clamp(36px,6vw,90px);align-items:center}
-.concept-body p{font-size:15px;line-height:2.35;color:var(--ink-soft);margin:0 0 1.5em;max-width:30em}
+/* CONCEPT のタイトルは1行で組む。列幅に対して字面が収まる最大サイズを自動算出（上限は他セクションと同じ44px） */
+.concept-body{container-type:inline-size}
+@container (min-width:420px){
+  .concept-body .sec-title{white-space:nowrap;letter-spacing:.06em;font-size:min(44px,6.2cqw)}
+  .concept-body .sec-title .en{font-size:min(92px,13.7cqw)}
+}
+.concept-body p{font-size:15px;line-height:2.35;color:var(--ink-soft);margin:0 0 1.5em;max-width:35em}
 .concept-body strong{color:var(--ink);font-weight:400}
 .pigment{display:flex;align-items:center;gap:14px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line-soft)}
 .pigment .chip{width:42px;height:42px;border-radius:50%;background:var(--toki);flex:none}
@@ -189,7 +197,7 @@ ul{margin:0;padding:0;list-style:none}
 /* ============ BUSINESS / 三枚の羽根 ============ */
 .business{padding:var(--sec) 0;background:var(--paper-2);position:relative}
 .biz-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:clamp(50px,7vw,88px)}
-.biz-layout{display:grid;grid-template-columns:.78fr 1fr;gap:clamp(34px,6vw,88px);align-items:start}
+.biz-layout{display:block}
 
 .wing-stage{position:sticky;top:120px}
 .wing-stage svg{width:100%;height:auto;overflow:visible}
@@ -216,9 +224,41 @@ ul{margin:0;padding:0;list-style:none}
 .biz-fig{margin:26px 0 0;overflow:hidden}
 .biz-fig img{width:100%;height:clamp(200px,26vw,300px);object-fit:cover;filter:grayscale(.2);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .8s}
 .biz-item:hover .biz-fig img,.biz-item.on .biz-fig img{transform:scale(1.045);filter:grayscale(0)}
+
+/* ---- 事業カード：見開き（テキスト｜図版）レイアウト ---- */
+.biz-item{
+  display:grid;grid-template-columns:1.04fr 1fr;
+  column-gap:clamp(30px,4.6vw,78px);align-items:center;
+  padding:clamp(42px,5vw,64px) 0 clamp(46px,6vw,74px);
+}
+.biz-item:first-child{border-top:0;padding-top:0}
+.biz-body{min-width:0}
+.biz-fig{margin:0}
+.biz-fig img{height:clamp(240px,24vw,360px)}
+.biz-item .en-l::after{
+  content:"";display:block;width:46px;height:1px;background:var(--toki);
+  margin-top:20px;transition:width 1s cubic-bezier(.2,.7,.2,1);
+}
+.biz-item:hover .en-l::after,.biz-item.on .en-l::after{width:106px}
+
+/* 02 コンシェルジュ：図版を左、テキストを画面右側へ振る */
+.biz-item.biz-right{grid-template-columns:1fr 1.04fr}
+.biz-item.biz-right .biz-fig{order:-1}
+.biz-item.biz-right .biz-num,
+.biz-item.biz-right h3,
+.biz-item.biz-right .en-l{text-align:right}
+.biz-item.biz-right .en-l::after{margin-left:auto}
+.biz-item.biz-right .biz-body>p:last-child{margin-left:auto}
 @media(max-width:860px){
-  .biz-layout{grid-template-columns:1fr}
   .wing-stage{position:relative;top:0;max-width:280px;margin:0 auto 20px}
+  .biz-item,.biz-item.biz-right{grid-template-columns:1fr}
+  .biz-item.biz-right .biz-fig{order:0}
+  .biz-item.biz-right .biz-num,
+  .biz-item.biz-right h3,
+  .biz-item.biz-right .en-l{text-align:left}
+  .biz-item.biz-right .en-l::after{margin-left:0}
+  .biz-item.biz-right .biz-body>p:last-child{margin-left:0}
+  .biz-fig{margin:26px 0 0}
 }
 
 /* ============ NUMBERS ============ */
@@ -320,17 +360,16 @@ ul{margin:0;padding:0;list-style:none}
     <div class="hero-inner">
       <div class="hero-copy">
         <div class="hero-title-mask">
-          <h1 class="hero-load" data-d="1">選択に<span class="accent">翼</span>を</h1>
+          <h1 class="hero-load" data-d="1">人生に、まだ見ぬ<br><span class="accent">選択肢</span>を。</h1>
         </div>
         <p class="jp-sub hero-load" data-d="2">
-          人と、その先にある可能性をつなぐ。<br>
-          東京・南青山から、届ける仕事をしています。
+          人と、可能性をつなぐ。<br>まだ見め自分と出会い、人生をひらくきっかけを。
         </p>
       </div>
 
       <div class="hero-side hero-load" data-d="3">
         <p class="fr">aile<br><em>— 翼</em></p>
-        <p class="loc">MINAMI-AOYAMA, TOKYO<br>35.6690°N / 139.7180°E</p>
+        <p class="loc">"My life didn't please me.so I created my life."<br>- Coco Chanel</p>
       </div>
     </div>
 
@@ -342,11 +381,12 @@ ul{margin:0;padding:0;list-style:none}
     <div class="wrap concept-grid">
       <div class="concept-body">
         <p class="eyebrow rv">Concept</p>
-        <h2 class="sec-title rv" data-d="1"><span class="en">Wing</span>翼は、飛ぶためだけのものではない。</h2>
+        <h2 class="sec-title rv" data-d="1"><span class="en">Open Your Life.</span>人生は、自分でひらいていける。</h2>
         <div class="rv" data-d="2" style="margin-top:34px">
-          <p>AILEは、フランス語で「翼」を意味します。私たちが手がけるのは、誰かの魅力を遠くまで運ぶ仕事であり、誰かが迷っているときに背中を支える仕事です。<strong>飛ばすことも、支えることも、翼のはたらき。</strong></p>
-          <p>インフルエンサーのキャスティングも、美容医療や金融のご案内も、メディアづくりも。起点はいつも「その人にとって、いちばん納得できる選択はどれか」という問いです。</p>
-          <p>選択肢が多い時代に必要なのは、増やすことではなく、選べるようにすること。AILEは、情報と人のあいだに立ち、選択に翼をつけていきます。</p>
+          <p>誰と出会うか。<br>何を知るか。<br>何を選ぶか。</p>
+          <p>ひとつの出会いや選択が、まだ見ぬ可能性をひらき、人生を動かすことがあります。選択肢が多い時代に必要なのは、増やすことではなく、選べるようにすること。</p>
+          <p>AILEがしたいのは、誰かに「正解」を与えることではありません。その人が納得できる選択と、その先の可能性をつなぐこと。インフルエンサーキャスティングも、プライベートコンシェルジュも、メディアづくりも。異なる事業の根底にあるのは、人と人、人と情報、人と可能性をつなぐこと。</p>
+          <p>その出会いから、一人ひとりが自分の意思で人生を選んでいく。人と可能性をつなぎ、人生をひらく。それが、AILEの志事です。</p>
         </div>
 
         <!-- 
@@ -361,11 +401,11 @@ ul{margin:0;padding:0;list-style:none}
       </div>
 
       <figure class="concept-fig rv" data-d="1">
-        <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1200&q=80"
-             alt="やわらかな光のなかで空を見上げる女性"
+        <img src="photo.png"
+             alt="AILE LLC Arisa Fujimaki"
              loading="lazy"
              onerror="this.onerror=null;this.src='https://picsum.photos/seed/aile-concept/1200/1500';">
-        <figcaption>AILE — la première plume</figcaption>
+        <figcaption>REPRESENTATIVE<br>Arisa Fujimaki</figcaption>
       </figure>
     </div>
   </section>
@@ -376,13 +416,13 @@ ul{margin:0;padding:0;list-style:none}
       <div class="biz-head">
         <div>
           <p class="eyebrow rv">Business</p>
-          <h2 class="sec-title rv" data-d="1"><span class="en">Three Feathers</span>三枚の羽根で、風をつかむ。</h2>
+          <h2 class="sec-title rv" data-d="1"><span class="en">Our Business</span>人と可能性をつなぐ、<br>3つの事業。</h2>
         </div>
-        <p class="lead rv" data-d="2">キャスティング、コンシェルジュ、メディア。三つの事業はそれぞれ独立しながら、「魅力を届ける」「選択を支える」という同じ方向へ重なっています。</p>
+        <p class="lead rv" data-d="2">人と人、人と情報、人と可能性をつなぐことで、一人ひとりの人生と、企業の可能性をひらきます。<br>個人・法人・メディア。<br>それぞれの領域から、新しい出会いと選択を生み出します。</p>
       </div>
 
       <div class="biz-layout">
-        <!-- 署名的エレメント：三枚の羽根 -->
+        <!-- 署名的エレメント：三枚の羽根 
         <div class="wing-stage">
           <svg id="wing" class="wing-draw" viewBox="0 0 400 470" role="img" aria-label="三つの事業をあらわす三枚の羽根">
 
@@ -421,45 +461,52 @@ ul{margin:0;padding:0;list-style:none}
           </svg>
           <p class="wing-cap" id="wingCap">01 &nbsp;CASTING &amp; MANAGEMENT</p>
         </div>
+        -->
 
         <div class="biz-list">
           <article class="biz-item rv" data-i="0">
-            <p class="biz-num">01</p>
-            <h3>インフルエンサーの<br>キャスティング／マネジメント</h3>
-            <p class="en-l">Casting &amp; Management</p>
+            <div class="biz-body">
+              <p class="biz-num">01</p>
+              <h3>インフルエンサーの<br>キャスティング／マネジメント</h3>
+              <p class="en-l">Casting &amp; Management</p>
+              <p>約3,000人のインフルエンサーをマネジメントし、企業や商品の魅力に合った人材をキャスティングします。SNSプロモーション、PR、イベント、アンバサダー施策など、人とブランドの新しい出会いをつくります。</p>
+            </div>
             <div class="biz-fig">
               <img src="https://images.unsplash.com/photo-1516251193007-45ef944ab0c6?auto=format&fit=crop&w=1400&q=80"
                    alt="スマートフォンで撮影するクリエイター"
                    loading="lazy"
                    onerror="this.onerror=null;this.src='https://picsum.photos/seed/aile-casting/1400/900';">
             </div>
-            <p>約3,000人のインフルエンサーをマネジメントし、企業や商品の魅力に合った人材をキャスティングします。SNSを通じた新しい企画やプロモーションを一緒につくり、多くの人へ魅力を届けます。</p>
           </article>
 
-          <article class="biz-item rv" data-i="1">
-            <p class="biz-num">02</p>
-            <h3>美容医療・金融の<br>コンシェルジュ事業</h3>
-            <p class="en-l">Concierge</p>
+          <article class="biz-item biz-right rv" data-i="1">
+            <div class="biz-body">
+              <p class="biz-num">02</p>
+              <h3>プライベートコンシェルジュ事業</h3>
+              <p class="en-l">Concierge</p>
+              <p>数多くの美容クリニックや、保険・資産形成などの金融サービスの中から、一人ひとりの希望や将来設計に合った選択肢をご案内します。美容とお金に関する身近な相談に寄り添い、納得できる選択をサポートします。</p>
+            </div>
             <div class="biz-fig">
-              <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1400&q=80"
+              <img src="photo_concierge.png"
                    alt="対面で相談を受けるカウンセリングの様子"
                    loading="lazy"
                    onerror="this.onerror=null;this.src='https://picsum.photos/seed/aile-concierge/1400/900';">
             </div>
-            <p>数多くの美容クリニックや、保険・資産形成などの金融サービスの中から、一人ひとりの希望や将来設計に合った選択肢をご案内します。美容とお金に関する身近な相談に寄り添い、納得できる選択をサポートします。</p>
           </article>
 
           <article class="biz-item rv" data-i="2">
-            <p class="biz-num">03</p>
-            <h3>美容医療<br>メディア運営事業</h3>
-            <p class="en-l">Media</p>
+            <div class="biz-body">
+              <p class="biz-num">03</p>
+              <h3>美容医療<br>メディア運営事業</h3>
+              <p class="en-l">Media</p>
+              <p>美容医療に関する施術やクリニックの情報を、分かりやすく発信するWEBメディアを運営しています。美容に関心を持つ方が、自分に合った選択肢を楽しく見つけられるコンテンツを企画・制作します。</p>
+            </div>
             <div class="biz-fig">
-              <img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?auto=format&fit=crop&w=1400&q=80"
+              <img src="photo_media.png"
                    alt="ノートパソコンでコンテンツを制作する様子"
                    loading="lazy"
                    onerror="this.onerror=null;this.src='https://picsum.photos/seed/aile-media/1400/900';">
             </div>
-            <p>美容医療に関する施術やクリニックの情報を、分かりやすく発信するWEBメディアを運営しています。美容に関心を持つ方が、自分に合った選択肢を楽しく見つけられるコンテンツを企画・制作します。</p>
           </article>
         </div>
       </div>
@@ -476,18 +523,18 @@ ul{margin:0;padding:0;list-style:none}
         <div class="num-cell rv">
           <p class="val"><small>約</small><span class="count" data-to="3000">0</span><i>人</i></p>
           <p class="lbl">INFLUENCERS</p>
-          <p class="desc">マネジメントするインフルエンサー。ジャンルもフォロワー規模もさまざまな人が在籍しています。</p>
+          <p class="desc">多様なジャンルで活躍する約3,000名のインフルエンサーネットワーク。企画やブランドに合わせたキャスティングを行っています。</p>
         </div>
         <div class="num-cell rv" data-d="1">
-          <p class="val"><span class="count" data-to="3">0</span><i>領域</i></p>
+          <p class="val"><span class="count" data-to="120">0</span><i>院以上</i></p>
           <p class="lbl">FIELDS</p>
-          <p class="desc">キャスティング、コンシェルジュ、メディア。三つの事業が互いの知見を行き来します。</p>
+          <p class="desc">国内外120院以上の美容クリニックと提携。 一人ひとりの希望や悩みに合わせ、幅広い選択肢から美容医療選びをサポートしています。</p>
         </div>
         <!-- ▼ data-to は総リーチ数（万単位・整数）。実数値に差し替えてください（現状は仮置き） -->
         <div class="num-cell rv" data-d="2">
           <p class="val"><small>約</small><span class="count" data-to="1000">0</span><i>万</i></p>
           <p class="lbl">TOTAL REACH</p>
-          <p class="desc">所属インフルエンサーのSNS総フォロワー数。ジャンルの異なる声が重なることで、一つの企画が広く遠くまで届きます。</p>
+          <p class="desc">ネットワークに参加するインフルエンサーのSNS総フォロワー数。多様な発信者を通じて、ブランドの魅力を届けます。</p>
         </div>
       </div>
     </div>
@@ -506,7 +553,7 @@ ul{margin:0;padding:0;list-style:none}
           AILEの仕事は、選択肢を並べて終わりにしないことです。その人が何を大切にしているのかを聞き、いまの気持ちと、これからの暮らしの両方に合うものを一緒に探す。インフルエンサーのキャスティングも同じで、数字だけで選ばず、その人らしさが生きる場所へお連れします。
         </p>
         <p>
-          関わってくれた人が、あとから振り返って「あの選択でよかった」と思えること。それがAILEにとっていちばんの成果です。これからも南青山から、誰かの一歩に風を送りつづけます。
+          関わってくれた人が、あとから振り返って「あの選択でよかった」と思えること。それがAILEにとっていちばんの成果です。これからも誰かの一歩に風を送りつづけます。
         </p>
       </div>
 
@@ -527,11 +574,10 @@ ul{margin:0;padding:0;list-style:none}
         <p class="eyebrow rv">Company</p>
         <h2 class="sec-title rv" data-d="1"><span class="en">Profile</span>会社概要</h2>
         <figure class="map-fig rv" data-d="2" style="margin:clamp(34px,5vw,54px) 0 0">
-          <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80"
+          <img src="photo_office.png"
                alt="東京・南青山周辺の街並み"
                loading="lazy"
                onerror="this.onerror=null;this.src='https://picsum.photos/seed/aile-aoyama/1200/800';">
-          <figcaption>OFFICE — MINAMI-AOYAMA, MINATO-KU, TOKYO</figcaption>
         </figure>
       </div>
 
@@ -568,7 +614,7 @@ ul{margin:0;padding:0;list-style:none}
     <div class="ft-top">
       <div class="ft-brand">
         <p class="mark">AILE</p>
-        <p class="tag">AILE LLC — 選択に、翼を。</p>
+        <p class="tag">AILE LLC — 人生に、まだ見ぬ選択肢を。</p>
       </div>
       <nav class="ft-links" aria-label="フッターナビゲーション">
         <a href="#concept">CONCEPT</a>
@@ -624,7 +670,7 @@ ul{margin:0;padding:0;list-style:none}
   }, {threshold:.14, rootMargin:"0px 0px -8% 0px"});
   document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
 
-  /* ---------- 羽根のドローイング ---------- */
+  /* ---------- 羽根のドローイング 
   var wing = document.getElementById("wing");
   var wingIo = new IntersectionObserver(function(entries){
     entries.forEach(function(en){
@@ -632,8 +678,9 @@ ul{margin:0;padding:0;list-style:none}
     });
   }, {threshold:.35});
   wingIo.observe(wing);
+---------- */
 
-  /* ---------- 羽根 ⇔ 事業の連動 ---------- */
+  /* ---------- 羽根 ⇔ 事業の連動 
   var feathers = Array.prototype.slice.call(wing.querySelectorAll(".feather"));
   var items = Array.prototype.slice.call(document.querySelectorAll(".biz-item"));
   var cap = document.getElementById("wingCap");
@@ -667,6 +714,7 @@ ul{margin:0;padding:0;list-style:none}
     });
   }, {threshold:.5});
   items.forEach(function(it){ bizIo.observe(it); });
+  ---------- */
 
   /* ---------- 数字カウンター ---------- */
   var counters = document.querySelectorAll(".count");
